@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173b35">
+<meta name="description" content="دفتر ثبت، دسته‌بندی و مرور مواد قانونی">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>دفتر مواد قانونی</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#172522;--muted:#6d7b76;--green:#173b35;--green2:#24584e;--line:#e2e9e5;--red:#b42318;--gold:#c18a35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:15px;line-height:1.8}
+header{background:linear-gradient(135deg,#173b35,#2d6255);color:#fff;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 14px}header .top{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:25px}h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#dce9e4;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#ffffff17;border:1px solid #ffffff20;border-radius:14px;padding:9px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#e0ece7}
+main{padding:16px 0 42px}.panel,.item{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px #1c3b3010}
+.section-title{font-weight:bold;font-size:16px;margin:0 0 12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}input,select,textarea{width:100%;border:1px solid #dce5e0;background:#fbfcfb;border-radius:11px;padding:11px;font:inherit;font-size:14px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #24584e15}textarea{resize:vertical;min-height:78px}
+button{border:0;border-radius:11px;padding:10px 14px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#eaf1ed;color:var(--green)}.danger{background:#fff0ef;color:var(--red)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
+.toolbar{display:flex;gap:8px;align-items:center;margin:12px 0}.toolbar input{flex:1}.toolbar select{width:135px}
+.itemhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.number{font-weight:bold;color:var(--green);font-size:16px}.lawtag{font-size:11px;background:#edf4f0;color:#376356;padding:3px 8px;border-radius:20px}
+.item p{white-space:pre-wrap;margin:8px 0 0;font-size:13px}.muted{color:var(--muted);font-size:12px}.item-actions{display:flex;gap:7px;margin-top:12px}.item-actions button{padding:7px 11px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:24px 8px}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+#bulk{white-space:pre-wrap;max-height:340px;overflow:auto;background:#f7faf8;border:1px solid var(--line);padding:12px;border-radius:12px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{flex-wrap:wrap}.toolbar input{min-width:100%}.toolbar select{flex:1;width:auto}.stats{gap:6px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="logo">⚖️</div><div><h1>دفتر مواد قانونی</h1><p>ثبت، دسته‌بندی و مرور نکات قانونی</p></div></div>
+ <div class="stats"><div class="stat"><b id="count">۰</b><span>کل مواد</span></div><div class="stat"><b id="laws">۰</b><span>قوانین</span></div><div class="stat"><b id="shown">۰</b><span>نتایج نمایش</span></div></div>
+</div></header>
+<main class="wrap">
+ <section class="panel">
+  <h2 class="section-title" id="formTitle">＋ ثبت ماده جدید</h2>
+  <form id="entryForm">
+   <div class="formgrid">
+    <div><label for="law">نام قانون / دسته‌بندی</label><input id="law" placeholder="مثلاً قانون مدنی" required></div>
+    <div><label for="number">شماره ماده</label><input id="number" placeholder="مثلاً ۲۱۹" required></div>
+    <div class="full"><label for="key">کلید ماده</label><textarea id="key" placeholder="واژه‌ها و کلیدهای یادآوری ماده..."></textarea></div>
+    <div class="full"><label for="summary">خلاصه ماده</label><textarea id="summary" placeholder="خلاصه ساده و نکته اصلی ماده..."></textarea></div>
+   </div>
+   <div class="actions"><button class="primary" type="submit" id="saveBtn">ذخیره ماده</button><button class="ghost" type="button" id="cancelEdit" hidden>انصراف از ویرایش</button></div>
+  </form>
+ </section>
+ <section class="panel">
+  <h2 class="section-title">⌕ جستجو و فیلتر</h2>
+  <div class="toolbar"><input id="search" placeholder="جستجو در شماره، کلید یا خلاصه..."><select id="filter"><option value="">همه قوانین</option></select></div>
+ </section>
+ <div id="list"></div>
+ <section class="panel">
+  <h2 class="section-title">▤ تحویل همه مواد به‌صورت یکجا</h2>
+  <p class="muted">همه مواد ثبت‌شده، همراه با نام قانون، شماره، کلید و خلاصه در یک متن مرتب آماده می‌شوند.</p>
+  <div class="actions"><button class="secondary" id="makeBulk">نمایش خروجی یکجا</button><button class="primary" id="copyBulk">کپی همه مواد</button><button class="ghost" id="txtBulk">دریافت فایل متنی</button></div>
+  <div id="bulk" hidden></div>
+ </section>
+ <section class="panel">
+  <h2 class="section-title">پشتیبان‌گیری و انتقال اطلاعات</h2>
+  <p class="muted">برای جلوگیری از دست رفتن اطلاعات، هر چند وقت یک‌بار نسخه پشتیبان بگیرید. فایل پشتیبان را می‌توانید در همین برنامه بازیابی کنید.</p>
+  <div class="actions"><button class="secondary" id="backup">دریافت نسخه پشتیبان</button><button class="ghost" id="restoreBtn">بازیابی نسخه پشتیبان</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+ </section>
+ <footer>اطلاعات در حافظه همین مرورگر و همین دستگاه ذخیره می‌شود.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STORAGE='daftar-mavad-qanuni-v1';
+let entries=[], editing=null, bulkText='';
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function load(){try{entries=JSON.parse(localStorage.getItem(STORAGE)||'[]');if(!Array.isArray(entries))entries=[]}catch{entries=[]}}
+function persist(){localStorage.setItem(STORAGE,JSON.stringify(entries));render()}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function laws(){return [...new Set(entries.map(x=>x.law).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'))}
+function render(){
+ $('count').textContent=fa(entries.length);$('laws').textContent=fa(laws().length);
+ const selected=$('filter').value;const opts=['<option value="">همه قوانین</option>',...laws().map(l=>`<option ${l===selected?'selected':''} value="${escapeHtml(l)}">${escapeHtml(l)}</option>`)];
+ $('filter').innerHTML=opts.join('');
+ const q=$('search').value.trim().toLocaleLowerCase('fa');
+ const shown=entries.filter(x=>(!selected||x.law===selected)&&(!q||[x.law,x.number,x.key,x.summary].join(' ').toLocaleLowerCase('fa').includes(q)));
+ $('shown').textContent=fa(shown.length);
+ $('list').innerHTML=shown.length?shown.map(x=>`<article class="item">
+ <div class="itemhead"><span class="number">ماده ${escapeHtml(x.number)}</span><span class="lawtag">${escapeHtml(x.law)}</span></div>
+ <p><b>کلید ماده:</b> ${escapeHtml(x.key||'—')}</p><p><b>خلاصه ماده:</b> ${escapeHtml(x.summary||'—')}</p>
+ <div class="item-actions"><button class="secondary" data-edit="${x.id}">ویرایش</button><button class="danger" data-delete="${x.id}">حذف</button></div></article>`).join(''):'<div class="panel empty"><b>ماده‌ای پیدا نشد</b>برای شروع، ماده جدید ثبت کنید یا عبارت جستجو را تغییر دهید.</div>';
+}
+function resetForm(){editing=null;$('entryForm').reset();$('formTitle').textContent='＋ ثبت ماده جدید';$('saveBtn').textContent='ذخیره ماده';$('cancelEdit').hidden=true}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const data={law:$('law').value.trim(),number:$('number').value.trim(),key:$('key').value.trim(),summary:$('summary').value.trim()};
+ if(!data.law||!data.number)return;
+ if(editing!==null){entries=entries.map(x=>x.id===editing?{...x,...data}:x)}else{entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...data,created:Date.now()})}
+ resetForm();persist()});
+$('cancelEdit').onclick=resetForm;
+$('list').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+ if(ed){const x=entries.find(x=>x.id===ed.dataset.edit);if(!x)return;editing=x.id;$('law').value=x.law;$('number').value=x.number;$('key').value=x.key;$('summary').value=x.summary;$('formTitle').textContent='✎ ویرایش ماده';$('saveBtn').textContent='ثبت تغییرات';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
+ if(del){const x=entries.find(x=>x.id===del.dataset.delete);if(x&&confirm(`ماده ${x.number} حذف شود؟`)){entries=entries.filter(y=>y.id!==x.id);persist()}}
+});
+$('search').oninput=render;$('filter').onchange=render;
+function makeBulk(){const ordered=[...entries].sort((a,b)=>a.law.localeCompare(b.law,'fa')||a.number.localeCompare(b.number,'fa','numeric'));bulkText=ordered.map(x=>`قانون: ${x.law}\nماده: ${x.number}\nکلید ماده: ${x.key||'—'}\nخلاصه ماده: ${x.summary||'—'}`).join('\n\n'+'─'.repeat(28)+'\n\n');return bulkText}
+$('makeBulk').onclick=()=>{$('bulk').hidden=false;$('bulk').textContent=entries.length?makeBulk():'هنوز ماده‌ای ثبت نشده است.'};
+$('copyBulk').onclick=async()=>{if(!entries.length){alert('هنوز ماده‌ای ثبت نشده است.');return}const t=makeBulk();try{await navigator.clipboard.writeText(t);alert('همه مواد کپی شدند.')}catch{$('bulk').hidden=false;$('bulk').textContent=t;alert('متن خروجی نمایش داده شد؛ آن را انتخاب و کپی کنید.')}};
+function download(name,content,type){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('txtBulk').onclick=()=>{if(!entries.length){alert('هنوز ماده‌ای ثبت نشده است.');return}download('tamam-mavad.txt','\ufeff'+makeBulk(),'text/plain;charset=utf-8')};
+$('backup').onclick=()=>download('backup-mavad-qanuni.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),entries},null,2),'application/json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const arr=Array.isArray(obj)?obj:obj.entries;if(!Array.isArray(arr)||!arr.every(x=>x.law&&x.number))throw Error();if(confirm('اطلاعات پشتیبان جایگزین اطلاعات فعلی شود؟')){entries=arr;persist();alert('بازیابی انجام شد.')}}catch{alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+load();render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
